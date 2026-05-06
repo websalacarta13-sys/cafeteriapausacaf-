@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pausa Café - Jesús María, Lima</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, #4a0e0e 0%, #6b1c1c 20%, #5D4037 40%, #8B0000 60%, #4E342E 80%, #2C1810 100%);
+            background-attachment: fixed;
+            color: #00BFFF;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Gotas de café cayendo */
+        .coffee-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .coffee-drop {
+            position: absolute;
+            width: 10px;
+            height: 14px;
+            background: linear-gradient(to bottom, #8B0000, #4a0e0e);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            box-shadow: 0 0 8px rgba(139, 0, 0, 0.8);
+        }
+
+        .coffee-drop::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #ff4444;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #ff4444;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mini anuncios flotantes */
+        .floating-ad {
+            position: fixed;
+            background: linear-gradient(145deg, #6b1c1c, #4a0e0e);
+            border: 2px solid #00BFFF;
+            border-radius: 15px;
+            padding: 14px 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 25px rgba(0, 191, 255, 0.3);
+            z-index: 999;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            color: #00BFFF;
+            max-width: 220px;
+            text-align: center;
+            animation: float 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.5);
+        }
+
+        .floating-ad:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.6), 0 0 35px rgba(0, 191, 255, 0.5);
+        }
+
+        .floating-ad::before {
+            content: '☕';
+            display: block;
+            font-size: 26px;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 0 5px #00BFFF);
+        }
+
+        .floating-ad.ad-1 {
+            top: 12%;
+            right: 25px;
+            animation-delay: 0s;
+        }
+
+        .floating-ad.ad-2 {
+            top: 42%;
+            left: 20px;
+            animation-delay: 2s;
+            border-color: #1E90FF;
+        }
+
+        .floating-ad.ad-3 {
+            bottom: 18%;
+            right: 35px;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 70px 20px 50px;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(74,14,14,0.95), rgba(107,28,28,0.9), rgba(93,64,55,0.85));
+            border-bottom: 3px solid #00BFFF;
+            box-shadow: 0 5px 40px rgba(0, 191, 255, 0.3);
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #00BFFF;
+            text-shadow: 0 0 40px rgba(0, 191, 255, 0.8), 0 0 80px rgba(0, 191, 255, 0.4), 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 6px;
+            position: relative;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 40px rgba(0, 191, 255, 0.8), 0 0 80px rgba(0, 191, 255, 0.4); }
+            to { text-shadow: 0 0 60px rgba(0, 191, 255, 1), 0 0 100px rgba(0, 191, 255, 0.6), 0 0 140px rgba(0, 191, 255, 0.3); }
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #00BFFF, transparent);
+            box-shadow: 0 0 15px #00BFFF;
+        }
+
+        .subtitle {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: #1E90FF;
+            margin-top: 20px;
+            text-shadow: 0 0 15px rgba(30, 144, 255, 0.6);
+        }
+
+        .established {
+            font-size: 0.95rem;
+            color: #87CEEB;
+            margin-top: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(135, 206, 235, 0.4);
+        }
+
+        /* Navegación */
+        nav {
+            background: linear-gradient(to right, rgba(74,14,14,0.98), rgba(107,28,28,0.98), rgba(74,14,14,0.98));
+            padding: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #00BFFF;
+            box-shadow: 0 3px 25px rgba(0, 191, 255, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #00BFFF;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 6px 0;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00BFFF;
+            transition: width 0.3s;
+            box-shadow: 0 0 10px #00BFFF;
+        }
+
+        nav a:hover {
+            color: #87CEEB;
+            text-shadow: 0 0 15px rgba(135, 206, 235, 0.8);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Secciones */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #00BFFF;
+            margin-bottom: 45px;
+            position: relative;
+            text-shadow: 0 0 25px rgba(0, 191, 255, 0.6), 0 0 50px rgba(0, 191, 255, 0.3);
+            letter-spacing: 3px;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '✦';
+            margin: 0 20px;
+            color: #1E90FF;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(30, 144, 255, 0.6);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(rgba(74,14,14,0.8), rgba(107,28,28,0.7), rgba(93,64,55,0.8)), 
+                        repeating-linear-gradient(45deg, rgba(139, 0, 0, 0.08) 0px, rgba(139, 0, 0, 0.08) 2px, transparent 2px, transparent 12px);
+            border-radius: 25px;
+            margin: 40px auto;
+            max-width: 1100px;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            box-shadow: 0 0 50px rgba(0, 191, 255, 0.15), inset 0 0 60px rgba(74,14,14,0.3);
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.4rem;
+            color: #00BFFF;
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(0, 191, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #87CEEB;
+            max-width: 700px;
+            margin: 0 auto 35px;
+            line-height: 1.9;
+            text-shadow: 0 0 8px rgba(135, 206, 235, 0.2);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(145deg, #8B0000, #6b1c1c);
+            color: #00BFFF;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid #00BFFF;
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 25px rgba(0, 191, 255, 0.3);
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(145deg, #a52a2a, #8B0000);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 40px rgba(0, 191, 255, 0.5);
+            color: #87CEEB;
+        }
+
+        /* Sobre nosotros */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #87CEEB;
+        }
+
+        .about-text p {
+            margin-bottom: 22px;
+        }
+
+        .about-text strong {
+            color: #00BFFF;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #00BFFF;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5), 0 0 40px rgba(0, 191, 255, 0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(30%) contrast(1.2) hue-rotate(-10deg);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #00BFFF, transparent, #8B0000, transparent, #00BFFF);
+            z-index: -1;
+            border-radius: 22px;
+            animation: borderRotate 4s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* Menú destacado */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .menu-card {
+            background: linear-gradient(145deg, rgba(107, 28, 28, 0.85), rgba(74, 14, 14, 0.9));
+            border: 2px solid rgba(0, 191, 255, 0.5);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.15), transparent);
+            transition: left 0.6s;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px);
+            border-color: #00BFFF;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(0, 191, 255, 0.3);
+        }
+
+        .menu-icon {
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 0 8px rgba(0, 191, 255, 0.5));
+        }
+
+        .menu-card h3 {
+            font-family: 'Cinzel', serif;
+            color: #00BFFF;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .menu-card p {
+            color: #87CEEB;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .price {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 25px;
+            background: rgba(0, 191, 255, 0.15);
+            border: 2px solid #00BFFF;
+            border-radius: 25px;
+            color: #00BFFF;
+            font-weight: 700;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.2);
+        }
+
+        /* Opiniones */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(107, 28, 28, 0.7), rgba(74, 14, 14, 0.8));
+            border-left: 5px solid #00BFFF;
+            padding: 30px;
+            border-radius: 0 20px 20px 0;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 20px rgba(0, 191, 255, 0.1);
+        }
+
+        .review-card::before {
+            content: '"';
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            color: rgba(0, 191, 255, 0.25);
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.2);
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #87CEEB;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.05rem;
+        }
+
+        .reviewer {
+            color: #00BFFF;
+            font-weight: 700;
+            font-size: 0.95rem;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+            font-size: 1.2rem;
+        }
+
+        /* Ubicación */
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: stretch;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, rgba(107, 28, 28, 0.7), rgba(74, 14, 14, 0.8));
+            padding: 45px;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        .location-info h3 {
+            font-family: 'Cinzel', serif;
+            color: #00BFFF;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 12px rgba(0, 191, 255, 0.4);
+        }
+
+        .location-info p {
+            color: #87CEEB;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .location-info .icon {
+            color: #00BFFF;
+            margin-right: 12px;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.4);
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .hours-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.25);
+            color: #87CEEB;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05rem;
+        }
+
+        .hours-list li span {
+            color: #00BFFF;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #00BFFF;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5), 0 0 40px rgba(0, 191, 255, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            border: none;
+            filter: sepia(40%) contrast(1.2) hue-rotate(-20deg);
+        }
+
+        /* Galería */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            transition: all 0.4s;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #00BFFF;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 30px rgba(0, 191, 255, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(25%) contrast(1.1);
+            transition: filter 0.4s;
+        }
+
+        .gallery-item:hover img {
+            filter: sepia(0%) contrast(1.2);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(74,14,14,0.95), transparent);
+            padding: 25px 18px 18px;
+            color: #00BFFF;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, #2a0a0a, #4a0e0e);
+            padding: 60px 20px 35px;
+            text-align: center;
+            border-top: 3px solid #00BFFF;
+            position: relative;
+            box-shadow: 0 -5px 40px rgba(0, 191, 255, 0.2);
+        }
+
+        footer::before {
+            content: '☕ ☕ ☕';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, #4a0e0e, #2a0a0a);
+            padding: 0 25px;
+            color: #00BFFF;
+            font-size: 1.4rem;
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #00BFFF;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+            letter-spacing: 4px;
+        }
+
+        .footer-info {
+            color: #87CEEB;
+            line-height: 2;
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .social-links a {
+            color: #00BFFF;
+            font-size: 1.8rem;
+            transition: all 0.4s;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .social-links a:hover {
+            color: #87CEEB;
+            transform: translateY(-8px) scale(1.2);
+            text-shadow: 0 0 25px rgba(135, 206, 235, 0.8);
+        }
+
+        .copyright {
+            color: #6b1c1c;
+            font-size: 0.95rem;
+            margin-top: 25px;
+        }
+
+        /* Decoraciones */
+        .ornament {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #00BFFF;
+            margin: 35px 0;
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #00BFFF, #8B0000, #00BFFF, transparent);
+            margin: 50px auto;
+            max-width: 400px;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+        }
+
+        /* Animación de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.8rem; letter-spacing: 3px; }
+            .about-content,
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+            .floating-ad {
+                display: none;
+            }
+            nav ul {
+                gap: 20px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .hero h2 { font-size: 1.8rem; }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #2a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #8B0000, #00BFFF);
+            border-radius: 6px;
+            border: 2px solid #2a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #a52a2a, #1E90FF);
+        }
+
+        /* Efecto de partículas de luz azul */
+        .light-particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #00BFFF;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: particleFloat 8s ease-in-out infinite;
+            box-shadow: 0 0 10px #00BFFF, 0 0 20px #00BFFF;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            20% { opacity: 0.8; transform: translateY(-30px) scale(1); }
+            80% { opacity: 0.8; transform: translateY(-100px) scale(1); }
+            100% { opacity: 0; transform: translateY(-150px) scale(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Gotas de café cayendo -->
+    <div class="coffee-rain" id="coffeeRain"></div>
+
+    <!-- Partículas de luz azul -->
+    <div id="particles"></div>
+
+    <!-- Mini anuncios flotantes -->
+    <div class="floating-ad ad-1">
+        ¡Noches de Jazz!<br>
+        <small>Todos los martes</small>
+    </div>
+    <div class="floating-ad ad-2">
+        Capuccino Artesanal<br>
+        <small>El mejor de Lima</small>
+    </div>
+    <div class="floating-ad ad-3">
+        Espacio Coworking<br>
+        <small>WiFi gratis</small>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <h1 class="logo">Pausa Café</h1>
+        </div>
+        <p class="subtitle">"Donde cada taza cuenta una historia"</p>
+        <p class="established">Jesús María • Lima • Perú</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#galeria">Galería</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero fade-in">
+        <h2>Bienvenido a tu refugio de café</h2>
+        <p>En el corazón de Jesús María, frente a la Plaza San José, te esperamos con el aroma de los mejores granos peruanos, postres artesanales y un ambiente cálido que te hará querer quedarte para siempre.</p>
+        <a href="#ubicacion" class="cta-button">Visítanos Hoy</a>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="fade-in">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Pausa Café nació con una simple pero poderosa misión: crear un espacio donde el café de especialidad peruano sea el protagonista absoluto. Ubicados en la emblemática <strong>Av. Horacio Urteaga 1226</strong>, frente a la histórica Plaza San José de Jesús María.</p>
+                <p>Nuestro local combina la tradición cafetera peruana con un ambiente moderno y acogedor. Somos más que una cafetería: somos un punto de encuentro, un espacio de coworking y, los martes, escenario de nuestras memorables <strong>Noches de Jazz</strong>.</p>
+                <p>Cada taza que servimos es un homenaje a los caficultores peruanos, seleccionando los mejores granos de las regiones altas del país para ofrecerte una experiencia sensorial única.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&h=400&fit=crop" alt="Interior acogedor de Pausa Café">
+            </div>
+        </div>
+    </section>
+
+    <div class="ornament">❦</div>
+
+    <!-- Menú Destacado -->
+    <section id="menu" class="fade-in">
+        <h2 class="section-title">Especialidades del Día</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-icon">☕</div>
+                <h3>Cappuccino Artesanal</h3>
+                <p>Espresso doble con leche vaporizada y espuma cremosa. Considerado uno de los mejores de Lima.</p>
+                <span class="price">Desde S/ 12.00</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍫</div>
+                <h3>Mocha Especial</h3>
+                <p>La perfecta combinación de café espresso, chocolate belga y leche cremosa. Un clásico irresistible.</p>
+                <span class="price">Desde S/ 14.00</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍰</div>
+                <h3>Capresse de Caliente</h3>
+                <p>Delicioso postre artesanal que combina sabores intensos con texturas suaves. Perfecto con café.</p>
+                <span class="price">S/ 16.00</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍨</div>
+                <h3>Helado de Chocolate Crocante</h3>
+                <p>Servido con waffle crujiente. El postre favorito de nuestros clientes para una tarde perfecta.</p>
+                <span class="price">Consultar</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🥐</div>
+                <h3>Pastelería Fresca</h3>
+                <p>Croissants, muffins y pasteles horneados diariamente con ingredientes de primera calidad.</p>
+                <span class="price">Desde S/ 8.00</span>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🎵</div>
+                <h3>Noche de Jazz</h3>
+                <p>Todos los martes disfruta de música en vivo mientras saboreas nuestras especialidades.</p>
+                <span class="price">Entrada libre</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Opiniones -->
+    <section id="opiniones" class="fade-in">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Really amazing Cappuccino, one of the best I've had in a while; my girlfriend had the mocha which is not my preference, but she said it was really good.</p>
+                <p class="reviewer">— Matthew, Cliente frecuente</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">La comida está bien deliciosa. El servicio es fantástico, y el ambiente es muy limpio y bonito. We had to come back!</p>
+                <p class="reviewer">— Cliente de Yelp</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-text">Una pequeña cafetería, un sitio bueno para tomar un postre o algún café. Pedí helado de chocolate crocante con waffle. ¡Estuvo bien!</p>
+                <p class="reviewer">— Jesús C., Degusta</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Ambiente acogedor, perfecto para trabajar o reunirse con amigos. El espacio de coworking es ideal y el WiFi funciona excelente.</p>
+                <p class="reviewer">— Cliente local</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="ornament">❦</div>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="fade-in">
+        <h2 class="section-title">Encuéntranos</h2>
+        <div class="location-content">
+            <div class="location-info">
+                <h3>📍 Pausa Café</h3>
+                <p><span class="icon">🏠</span> Av. Horacio Urteaga 1226</p>
+                <p><span class="icon">📌</span> Jesús María, Lima 15072</p>
+                <p><span class="icon">🇵🇪</span> Perú</p>
+                <p><span class="icon">📍</span> Frente a la Plaza San José</p>
+                
+                <h3 style="margin-top: 30px;">🕐 Horario de Atención</h3>
+                <ul class="hours-list">
+                    <li>Lunes <span>8:00 am - 9:30 pm</span></li>
+                    <li>Martes <span>8:00 am - 9:30 pm</span></li>
+                    <li>Miércoles <span>8:00 am - 9:30 pm</span></li>
+                    <li>Jueves <span>8:00 am - 9:30 pm</span></li>
+                    <li>Viernes <span>8:00 am - 9:30 pm</span></li>
+                    <li>Sábado <span>8:00 am - 9:30 pm</span></li>
+                    <li>Domingo <span>8:00 pm - 9:00 pm</span></li>
+                </ul>
+
+                <p style="margin-top: 25px; color: #00BFFF; font-style: italic; text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);">
+                    🎷 Martes: Noches de Jazz en vivo<br>
+                    💻 Espacio Coworking disponible<br>
+                    📶 WiFi gratuito
+                </p>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-77.05!3d-12.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8c6e0d3e4b1%3A0x8b5e8e8e8e8e8e8e!2sAv.+Horacio+Urteaga+1226%2C+Jes%C3%BAs+Mar%C3%ADa+15072!5e0!3m2!1ses!2spe!4v1600000000000!5m2!1ses!2spe" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Galería -->
+    <section id="galeria" class="fade-in">
+        <h2 class="section-title">Momentos Pausa Café</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop" alt="Café de especialidad">
+                <div class="gallery-caption">Café de Especialidad</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&h=300&fit=crop" alt="Ambiente acogedor">
+                <div class="gallery-caption">Ambiente Acogedor</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop" alt="Postres artesanales">
+                <div class="gallery-caption">Postres Artesanales</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=300&fit=crop" alt="Espacio coworking">
+                <div class="gallery-caption">Espacio Coworking</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&h=300&fit=crop" alt="Noches de jazz">
+                <div class="gallery-caption">Noches de Jazz</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop" alt="Barista en acción">
+                <div class="gallery-caption">Baristas Expertos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Pausa Café</div>
+            <div class="footer-info">
+                <p>Av. Horacio Urteaga 1226, Jesús María 15072, Lima - Perú</p>
+                <p>Frente a la Plaza San José</p>
+                <p>Abierto de lunes a sábado de 8:00 am a 9:30 pm</p>
+            </div>
+            <div class="social-links">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="TripAdvisor">✈️</a>
+                <a href="#" title="WhatsApp">💬</a>
+            </div>
+            <p class="copyright">© 2026 Pausa Café. Todos los derechos reservados. | Hecho con ☕ en Perú</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generar gotas de café
+        function createCoffeeDrops() {
+            const container = document.getElementById('coffeeRain');
+            const dropCount = 30;
+            
+            for (let i = 0; i < dropCount; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'coffee-drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                drop.style.animationDelay = Math.random() * 5 + 's';
+                drop.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(drop);
+            }
+        }
+
+        // Generar partículas de luz azul
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'light-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Animación de entrada al scroll
+        function handleScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            createCoffeeDrops();
+            createParticles();
+            handleScroll();
+        });
+        
+        window.addEventListener('scroll', handleScroll);
+
+        // Efecto parallax sutil en el header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('header');
+            header.style.transform = `translateY(${scrolled * 0.3}px)`;
+        });
+    </script>
+</body>
+</html>
